@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplymatch | Plataforma empresarial</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f7fc;
+    color: #142b49;
+}
+
+header {
+    background: #092344;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span { color: #42c5ee; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    background: #087db8;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover { background: #045c91; }
+
+.hero {
+    background: linear-gradient(115deg,#092344,#0d5c96);
+    color: white;
+    padding: 65px 7%;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,52px);
+}
+
+.hero p {
+    line-height: 1.7;
+    color: #d6e9fa;
+}
+
+.hero-icon {
+    font-size: 90px;
+    text-align: center;
+    background: #ffffff15;
+    padding: 30px;
+    border-radius: 25px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: -15px;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    color: #087db8;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #d3dfeb;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.search input { flex: 1; min-width: 180px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0001;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.visual {
+    height: 125px;
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    background: linear-gradient(135deg,#dff4ff,#edf1ff);
+}
+
+.info { padding: 18px; }
+
+.tag {
+    background: #e5f5ff;
+    color: #0875aa;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.precio {
+    font-weight: bold;
+    color: #087db8;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions button { flex: 1; }
+
+.favorito {
+    background: #e8f4fb;
+    color: #087db8;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.paneles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+footer {
+    background: #081b33;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    color: #142b49;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    margin: 8px 0 15px;
+}
+
+#toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #092344;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    z-index: 20;
+}
+
+@media(max-width:750px) {
+    .hero { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .paneles { grid-template-columns: 1fr; }
+    header { position: static; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SUPPLY<span>MATCH</span></div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#proveedores">Proveedores</a>
+        <a href="#emprendedores">Emprendedores</a>
+        <a href="#funciona">Cómo funciona</a>
+    </nav>
+
+    <button onclick="abrirRegistro()">Crear cuenta</button>
+</header>
+
+<section class="hero" id="inicio">
+    <div>
+        <p style="color:#70d8ff;font-weight:bold">
+            EL PUNTO DE ENCUENTRO EMPRESARIAL
+        </p>
+
+        <h1>Conecta tu negocio con las oportunidades correctas.</h1>
+
+        <p>
+            Encuentra proveedores, compara alternativas y solicita
+            cotizaciones desde un solo lugar. Supplymatch conecta
+            emprendedores con proveedores para impulsar mejores negocios.
+        </p>
+
+        <button onclick="document.getElementById('proveedores').scrollIntoView({behavior:'smooth'})">
+            Explorar proveedores
+        </button>
+
+        <button onclick="abrirRegistro()">
+            Unirme a Supplymatch
+        </button>
+    </div>
+
+    <div class="hero-icon">🏢 🤝 🚀</div>
+</section>
+
+<main class="container">
+
+<div class="stats">
+    <div class="stat">
+        <strong>2 perfiles</strong>
+        <span>Emprendedores y proveedores</span>
+    </div>
+
+    <div class="stat">
+        <strong>4 categorías</strong>
+        <span>Opciones comerciales</span>
+    </div>
+
+    <div class="stat">
+        <strong>1 plataforma</strong>
+        <span>Conexiones en un solo lugar</span>
+    </div>
+</div>
+
+<section id="proveedores" style="padding-top:50px">
+    <h2>Encuentra proveedores</h2>
+    <p>Explora opciones para tu negocio.</p>
+
+    <div class="search">
+        <input id="buscar" placeholder="Buscar empresa o producto..." oninput="filtrar()">
+
+        <select id="categoria" onchange="filtrar()">
+            <option value="">Todas las categorías</option>
+            <option>Empaque</option>
+            <option>Textiles</option>
+            <option>Alimentos</option>
+            <option>Tecnología</option>
+        </select>
+    </div>
+
+    <div class="grid" id="catalogo"></div>
+</section>
+
+<section class="paneles" id="emprendedores">
+
+    <div class="panel">
+        <h2>🚀 ¿Tienes un emprendimiento?</h2>
+        <p>Encuentra recursos y proveedores para desarrollar tu negocio.</p>
+        <ul>
+            <li>Busca alternativas comerciales.</li>
+            <li>Guarda proveedores favoritos.</li>
+            <li>Solicita cotizaciones.</li>
+        </ul>
+        <button onclick="abrirRegistro('Emprendedor')">
+            Crear perfil emprendedor
+        </button>
+    </div>
+
+    <div class="panel">
+        <h2>🏪 ¿Eres proveedor?</h2>
+        <p>Presenta tus productos y conecta con nuevos clientes.</p>
+        <ul>
+            <li>Da visibilidad a tu empresa.</li>
+            <li>Comparte tus productos.</li>
+            <li>Recibe oportunidades comerciales.</li>
+        </ul>
+        <button onclick="abrirRegistro('Proveedor')">
+            Registrar mi empresa
+        </button>
+    </div>
+
+</section>
+
+<section class="panel" id="funciona">
+    <h2>¿Cómo funciona Supplymatch?</h2>
+
+    <div class="grid">
+        <div>
+            <h3>01. Regístrate</h3>
+            <p>Crea un perfil según tu tipo de negocio.</p>
+        </div>
+
+        <div>
+            <h3>02. Explora</h3>
+            <p>Busca proveedores y revisa sus opciones.</p>
+        </div>
+
+        <div>
+            <h3>03. Solicita</h3>
+            <p>Envía una solicitud de cotización.</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel" id="misFavoritos">
+    <h2>⭐ Mis proveedores favoritos</h2>
+    <div id="listaFavoritos">
+        <p>Aún no tienes favoritos.</p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h3>SUPPLYMATCH</h3>
+    <p>Conectando negocios, creando oportunidades.</p>
+    <p>Proyecto final de programación | 2026</p>
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button style="float:right" onclick="cerrar()">✕</button>
+        <h2 id="tituloModal">Supplymatch</h2>
+        <div id="contenidoModal"></div>
+        <button onclick="confirmar()">Confirmar</button>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+const proveedores = [
+    {nombre:"Empaques del Centro",categoria:"Empaque",producto:"Cajas personalizadas",precio:"Desde $3.50",emoji:"📦",ubicacion:"CDMX"},
+    {nombre:"Textiles Nova",categoria:"Textiles",producto:"Telas y uniformes",precio:"Desde $85",emoji:"🧵",ubicacion:"Puebla"},
+    {nombre:"Frescura Selecta",categoria:"Alimentos",producto:"Frutas y verduras",precio:"Por cotización",emoji:"🥑",ubicacion:"Estado de México"},
+    {nombre:"TecnoDistribución",categoria:"Tecnología",producto:"Accesorios electrónicos",precio:"Desde $120",emoji:"💻",ubicacion:"Guadalajara"},
+    {nombre:"Pack Creativo",categoria:"Empaque",producto:"Etiquetas ecológicas",precio:"Desde $2.80",emoji:"🎁",ubicacion:"Querétaro"}
+];
+
+let favoritos = [];
+let solicitudes = [];
+let modo = "";
+let proveedorActual = "";
+
+function mostrar(lista) {
+
+    document.getElementById("catalogo").innerHTML =
+    lista.length ? lista.map(p => `
+        <div class="card">
+            <div class="visual">${p.emoji}</div>
+
+            <div class="info">
+                <span class="tag">${p.categoria}</span>
+                <h3>${p.nombre}</h3>
+                <p>${p.producto}</p>
+                <p>📍 ${p.ubicacion}</p>
+                <p class="precio">${p.precio}</p>
+
+                <div class="actions">
+                    <button onclick="abrirCotizacion('${p.nombre}')">
+                        Cotizar
+                    </button>
+
+                    <button class="favorito" onclick="agregarFavorito('${p.nombre}')">
+                        ${favoritos.includes(p.nombre) ? "★" : "☆"}
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join("") : "<p>No hay resultados.</p>";
+}
+
+function filtrar() {
+    let texto = document.getElementById("buscar").value.toLowerCase();
+    let categoria = document.getElementById("categoria").value;
+
+    let resultado = proveedores.filter(p =>
+        (p.nombre + " " + p.producto).toLowerCase().includes(texto) &&
+        (!categoria || p.categoria === categoria)
+    );
+
+    mostrar(resultado);
+}
+
+function agregarFavorito(nombre) {
+    if(favoritos.includes(nombre)) {
+        favoritos = favoritos.filter(x => x !== nombre);
+    } else {
+        favoritos.push(nombre);
+    }
+
+    mostrar(proveedores);
+    mostrarFavoritos();
+}
+
+function mostrarFavoritos() {
+    document.getElementById("listaFavoritos").innerHTML =
+    favoritos.length
+    ? favoritos.map(n => `<p>⭐ ${n}</p>`).join("")
+    : "<p>Aún no tienes favoritos.</p>";
+}
+
+function abrirCotizacion(nombre) {
+    modo = "cotizacion";
+    proveedorActual = nombre;
+
+    document.getElementById("tituloModal").textContent = "Solicitar cotización";
+
+    document.getElementById("contenidoModal").innerHTML = `
+        <p>Proveedor: ${nombre}</p>
+
+        <label>Producto o servicio</label>
+        <input id="mProducto" placeholder="¿Qué necesitas?">
+
+        <label>Cantidad</label>
+        <input id="mCantidad" placeholder="Ej. 200 piezas">
+
+        <label>Detalles</label>
+        <textarea id="mDetalle" placeholder="Describe tu solicitud"></textarea>
+    `;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function abrirRegistro(tipo = "") {
+    modo = "registro";
+
+    document.getElementById("tituloModal").textContent = "Crear cuenta";
+
+    document.getElementById("contenidoModal").innerHTML = `
+        <label>Nombre o empresa</label>
+        <input id="mNombre" placeholder="Escribe tu nombre">
+
+        <label>Correo electrónico</label>
+        <input id="mCorreo" type="email" placeholder="correo@ejemplo.com">
+
+        <label>Tipo de perfil</label>
+        <select id="mTipo">
+            <option ${tipo === "Emprendedor" ? "selected" : ""}>Emprendedor</option>
+            <option ${tipo === "Proveedor" ? "selected" : ""}>Proveedor</option>
+        </select>
+    `;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function confirmar() {
+
+    if(modo === "cotizacion") {
+
+        let producto = document.getElementById("mProducto").value.trim();
+        let cantidad = document.getElementById("mCantidad").value.trim();
+        let detalle = document.getElementById("mDetalle").value.trim();
+
+        if(!producto || !cantidad) {
+            alert("Completa el producto y la cantidad.");
+            return;
+        }
+
+        solicitudes.push({
+            proveedor: proveedorActual,
+            producto,
+            cantidad,
+            detalle
+        });
+
+        notificar("Solicitud registrada para " + proveedorActual);
+
+    } else {
+
+        let nombre = document.getElementById("mNombre").value.trim();
+        let correo = document.getElementById("mCorreo").value.trim();
+
+        if(!nombre || !correo.includes("@")) {
+            alert("Escribe un nombre y un correo válido.");
+            return;
+        }
+
+        notificar("Registro de demostración creado para " + nombre);
+    }
+
+    cerrar();
+}
+
+function notificar(mensaje) {
+    let toast = document.getElementById("toast");
+    toast.textContent = mensaje;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+}
+
+function cerrar() {
+    document.getElementById("modal").style.display = "none";
+}
+
+mostrar(proveedores);
+mostrarFavoritos();
+
+</script>
+
+</body>
+</html>
