@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplymatch - Cotizaciones</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f7fc;
+    color: #142b49;
+}
+
+header {
+    background: #0b2342;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #45c5f2; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#0b2342,#1766a5);
+    color: white;
+    padding: 40px 7%;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccd8e5;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+button {
+    background: #087db8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.solicitud {
+    border: 1px solid #dce8f2;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+}
+
+.estado {
+    color: #087db8;
+    font-weight: bold;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    color: #142b49;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SUPPLY<span>MATCH</span></div>
+    <nav>
+        <a href="01_inicio.html">Inicio</a>
+        <a href="02_proveedores.html">Proveedores</a>
+        <a href="03_emprendedores.html">Emprendedores</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Solicitudes de cotización</h1>
+    <p>Contacta con proveedores y organiza tus solicitudes.</p>
+</div>
+
+<div class="container">
+
+<div class="box">
+    <h2>📩 Nueva cotización</h2>
+
+    <label>Proveedor</label>
+    <select id="proveedor">
+        <option>Empaques del Centro</option>
+        <option>Textiles Nova</option>
+        <option>Frescura Selecta</option>
+        <option>TecnoDistribución</option>
+    </select>
+
+    <label>Producto o servicio</label>
+    <input id="producto" placeholder="Ej. Cajas personalizadas">
+
+    <label>Cantidad</label>
+    <input id="cantidad" placeholder="Ej. 200 piezas">
+
+    <label>Detalles</label>
+    <textarea id="detalle" placeholder="Describe lo que necesitas"></textarea>
+
+    <button onclick="enviar()">Enviar solicitud</button>
+</div>
+
+<div class="box">
+    <h2>📋 Mis solicitudes</h2>
+    <div id="solicitudes">
+        <p>Aún no tienes solicitudes.</p>
+    </div>
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2>¡Solicitud registrada!</h2>
+        <p id="mensaje"></p>
+        <button onclick="cerrar()">Aceptar</button>
+    </div>
+</div>
+
+<script>
+
+let solicitudes = [];
+
+function enviar() {
+    let proveedor = document.getElementById("proveedor").value;
+    let producto = document.getElementById("producto").value.trim();
+    let cantidad = document.getElementById("cantidad").value.trim();
+    let detalle = document.getElementById("detalle").value.trim();
+
+    if(!producto || !cantidad) {
+        alert("Completa el producto y la cantidad.");
+        return;
+    }
+
+    solicitudes.push({
+        proveedor,
+        producto,
+        cantidad,
+        detalle
+    });
+
+    mostrar();
+
+    document.getElementById("mensaje").textContent =
+        "Tu solicitud para " + proveedor + " fue registrada en esta demostración.";
+
+    document.getElementById("modal").style.display = "flex";
+
+    document.getElementById("producto").value = "";
+    document.getElementById("cantidad").value = "";
+    document.getElementById("detalle").value = "";
+}
+
+function mostrar() {
+    document.getElementById("solicitudes").innerHTML =
+    solicitudes.map((s,i) => `
+        <div class="solicitud">
+            <h3>${s.producto}</h3>
+            <p>Proveedor: ${s.proveedor}</p>
+            <p>Cantidad: ${s.cantidad}</p>
+            <p>${s.detalle}</p>
+            <p class="estado">Solicitud registrada</p>
+            <button onclick="eliminar(${i})" style="background:#df5967">
+                Eliminar
+            </button>
+        </div>
+    `).join("") || "<p>Aún no tienes solicitudes.</p>";
+}
+
+function eliminar(i) {
+    solicitudes.splice(i,1);
+    mostrar();
+}
+
+function cerrar() {
+    document.getElementById("modal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

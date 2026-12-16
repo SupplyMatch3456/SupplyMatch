@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplymatch - Emprendedores</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f7fc;
+    color: #142b49;
+}
+
+header {
+    background: #0b2342;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #45c5f2; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#0b2342,#1766a5);
+    color: white;
+    padding: 40px 7%;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccd8e5;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+button {
+    background: #087db8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.favoritos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+}
+
+.item {
+    padding: 18px;
+    border: 1px solid #dce8f2;
+    border-radius: 12px;
+}
+
+.item span { font-size: 35px; }
+
+#perfil {
+    display: none;
+    background: #e8f6ff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SUPPLY<span>MATCH</span></div>
+    <nav>
+        <a href="01_inicio.html">Inicio</a>
+        <a href="02_proveedores.html">Proveedores</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Espacio para emprendedores</h1>
+    <p>Organiza tus necesidades y encuentra aliados comerciales.</p>
+</div>
+
+<div class="container">
+
+<div class="box">
+    <h2>👤 Crear perfil de negocio</h2>
+
+    <label>Nombre de tu emprendimiento</label>
+    <input id="nombre" placeholder="Ej. Dulce Esencia">
+
+    <label>Tipo de negocio</label>
+    <select id="giro">
+        <option>Alimentos</option>
+        <option>Moda y textiles</option>
+        <option>Belleza</option>
+        <option>Tecnología</option>
+        <option>Otro</option>
+    </select>
+
+    <label>¿Qué productos necesitas?</label>
+    <textarea id="necesidad" placeholder="Describe tus necesidades"></textarea>
+
+    <button onclick="guardar()">Guardar perfil</button>
+
+    <div id="perfil"></div>
+</div>
+
+<div class="box">
+    <h2>⭐ Proveedores favoritos</h2>
+    <div class="favoritos" id="lista"></div>
+</div>
+
+</div>
+
+<script>
+
+const proveedores = [
+    {nombre:"Empaques del Centro",emoji:"📦"},
+    {nombre:"Textiles Nova",emoji:"🧵"},
+    {nombre:"Frescura Selecta",emoji:"🥑"},
+    {nombre:"TecnoDistribución",emoji:"💻"}
+];
+
+let favoritos = [];
+
+function mostrarFavoritos() {
+    document.getElementById("lista").innerHTML =
+    proveedores.map((p,i) => `
+        <div class="item">
+            <span>${p.emoji}</span>
+            <h3>${p.nombre}</h3>
+            <button onclick="agregar(${i})">
+                ${favoritos.includes(i) ? "★ Guardado" : "☆ Agregar"}
+            </button>
+        </div>
+    `).join("");
+}
+
+function agregar(i) {
+    if(favoritos.includes(i)) {
+        favoritos = favoritos.filter(x => x !== i);
+    } else {
+        favoritos.push(i);
+    }
+    mostrarFavoritos();
+}
+
+function guardar() {
+    let nombre = document.getElementById("nombre").value;
+    let giro = document.getElementById("giro").value;
+    let necesidad = document.getElementById("necesidad").value;
+
+    if(!nombre.trim()) {
+        alert("Escribe el nombre de tu emprendimiento.");
+        return;
+    }
+
+    let perfil = document.getElementById("perfil");
+    perfil.style.display = "block";
+
+    perfil.innerHTML = `
+        <h3>¡Perfil creado!</h3>
+        <p><strong>Negocio:</strong> ${nombre}</p>
+        <p><strong>Giro:</strong> ${giro}</p>
+        <p><strong>Necesidad:</strong> ${necesidad || "Sin especificar"}</p>
+    `;
+}
+
+mostrarFavoritos();
+
+</script>
+
+</body>
+</html>

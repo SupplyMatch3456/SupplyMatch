@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplymatch - Inicio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f7fc;
+    color: #142b49;
+}
+
+header {
+    background: #0b2342;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #45c5f2;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0b2342, #1766a5);
+    color: white;
+    padding: 85px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: 48px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    background: #45c5f2;
+    color: #0b2342;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero-icon {
+    font-size: 110px;
+}
+
+section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.card span {
+    font-size: 45px;
+}
+
+footer {
+    background: #0b2342;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:700px) {
+    .hero { flex-direction: column; }
+    .hero h1 { font-size: 35px; }
+    header { flex-wrap: wrap; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SUPPLY<span>MATCH</span></div>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+    </nav>
+</header>
+
+<div class="hero" id="inicio">
+    <div>
+        <h1>Conectamos negocios con oportunidades</h1>
+        <p>
+        Supplymatch es una plataforma que conecta emprendedores
+        con proveedores confiables, facilitando la búsqueda de
+        productos y servicios para impulsar nuevos negocios.
+        </p>
+        <button class="btn" onclick="alert('¡Bienvenido a Supplymatch!')">
+            Comenzar
+        </button>
+    </div>
+
+    <div class="hero-icon">🤝</div>
+</div>
+
+<section id="nosotros">
+    <h2>¿Qué es Supplymatch?</h2>
+    <p>Un espacio para conectar empresas, proveedores y emprendedores.</p>
+
+    <div class="cards" id="servicios">
+        <div class="card">
+            <span>🏪</span>
+            <h3>Proveedores</h3>
+            <p>Ofrece tus productos y encuentra nuevos clientes.</p>
+        </div>
+
+        <div class="card">
+            <span>🚀</span>
+            <h3>Emprendedores</h3>
+            <p>Encuentra los recursos que necesitas para crecer.</p>
+        </div>
+
+        <div class="card">
+            <span>🔎</span>
+            <h3>Conexiones</h3>
+            <p>Descubre nuevas oportunidades comerciales.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Supplymatch | Conectando oportunidades.
+</footer>
+
+</body>
+</html>

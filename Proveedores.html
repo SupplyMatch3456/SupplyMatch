@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplymatch - Proveedores</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f7fc;
+    color: #142b49;
+}
+
+header {
+    background: #0b2342;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #45c5f2; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#0b2342,#1766a5);
+    color: white;
+    padding: 45px 7%;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #ccd8e5;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.search {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.search input { flex: 1; min-width: 180px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0001;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.imagen {
+    height: 140px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    background: #dcefff;
+}
+
+.info { padding: 20px; }
+
+.precio {
+    color: #087db8;
+    font-weight: bold;
+}
+
+button {
+    background: #087db8;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SUPPLY<span>MATCH</span></div>
+    <nav>
+        <a href="01_inicio.html">Inicio</a>
+        <a href="#catalogo">Proveedores</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Directorio de proveedores</h1>
+    <p>Encuentra productos y servicios para tu emprendimiento.</p>
+</div>
+
+<main id="catalogo">
+
+<h2>Explora nuestros proveedores</h2>
+
+<div class="search">
+    <input id="buscar" placeholder="Buscar proveedor o producto..." oninput="filtrar()">
+
+    <select id="categoria" onchange="filtrar()">
+        <option value="">Todas las categorías</option>
+        <option>Empaque</option>
+        <option>Textiles</option>
+        <option>Alimentos</option>
+        <option>Tecnología</option>
+    </select>
+</div>
+
+<div class="grid" id="productos"></div>
+
+</main>
+
+<script>
+
+const proveedores = [
+    {nombre:"Empaques del Centro", categoria:"Empaque", producto:"Cajas personalizadas", precio:"Desde $3.50", emoji:"📦"},
+    {nombre:"Textiles Nova", categoria:"Textiles", producto:"Telas y uniformes", precio:"Desde $85", emoji:"🧵"},
+    {nombre:"Frescura Selecta", categoria:"Alimentos", producto:"Frutas y verduras", precio:"Por cotización", emoji:"🥑"},
+    {nombre:"TecnoDistribución", categoria:"Tecnología", producto:"Accesorios electrónicos", precio:"Desde $120", emoji:"💻"},
+    {nombre:"Pack Creativo", categoria:"Empaque", producto:"Etiquetas ecológicas", precio:"Desde $2.80", emoji:"🎁"}
+];
+
+function mostrar(lista) {
+    document.getElementById("productos").innerHTML =
+    lista.length ? lista.map(p => `
+        <div class="card">
+            <div class="imagen">${p.emoji}</div>
+            <div class="info">
+                <h3>${p.nombre}</h3>
+                <p>${p.producto}</p>
+                <p>Categoría: ${p.categoria}</p>
+                <p class="precio">${p.precio}</p>
+                <button onclick="contactar('${p.nombre}')">
+                    Solicitar información
+                </button>
+            </div>
+        </div>
+    `).join("") : "<p>No se encontraron resultados.</p>";
+}
+
+function filtrar() {
+    let texto = document.getElementById("buscar").value.toLowerCase();
+    let categoria = document.getElementById("categoria").value;
+
+    let resultado = proveedores.filter(p =>
+        (p.nombre + " " + p.producto).toLowerCase().includes(texto) &&
+        (!categoria || p.categoria === categoria)
+    );
+
+    mostrar(resultado);
+}
+
+function contactar(nombre) {
+    alert("Seleccionaste al proveedor: " + nombre);
+}
+
+mostrar(proveedores);
+
+</script>
+
+</body>
+</html>
